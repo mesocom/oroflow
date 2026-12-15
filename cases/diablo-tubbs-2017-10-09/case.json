@@ -1,0 +1,227 @@
+{
+ "title": "Diablo wind, Mayacamas Mountains, night of 8-9 Oct 2017 (Tubbs fire)",
+ "base_m": 0,
+ "start": "2017-10-09T04:00:00",
+ "tz": "America/Los_Angeles",
+ "ztop_km": 3.5,
+ "style": "downslope",
+ "section": {
+  "from": [
+   -0.5,
+   36.2
+  ],
+  "to": [
+   -16.4,
+   -21.0
+  ],
+  "xlabel": "distance along the wind, northeast to southwest (km)"
+ },
+ "labels": [
+  {
+   "name": "Mount St. Helena",
+   "at_km": 25.0
+  },
+  {
+   "name": "Calistoga / Tubbs Ln",
+   "at_km": 33.0
+  },
+  {
+   "name": "Santa Rosa",
+   "at_km": 51.4
+  }
+ ],
+ "view3d": {
+  "volume": "spd",
+  "vol_max": 40.0,
+  "glow_from": 19.0,
+  "z_top_m": 3000,
+  "dz_m": 100,
+  "w_levels_m": [
+   500,
+   1000,
+   1500,
+   2500
+  ],
+  "w_max": 6.0,
+  "start_min": 90,
+  "seeds": {
+   "line": [
+    [
+     -22.4,
+     39.0
+    ],
+    [
+     23.2,
+     18.0
+    ]
+   ],
+   "z_agl_m": [
+    80,
+    250,
+    500,
+    900,
+    1400
+   ],
+   "n": 36,
+   "every_min": 2,
+   "life_min": 50
+  },
+  "places": [
+   {
+    "name": "Santa Rosa",
+    "lat": 38.44,
+    "lon": -122.714,
+    "kind": "town"
+   },
+   {
+    "name": "Calistoga",
+    "lat": 38.579,
+    "lon": -122.58,
+    "kind": "town"
+   },
+   {
+    "name": "Napa",
+    "lat": 38.297,
+    "lon": -122.287,
+    "kind": "town"
+   },
+   {
+    "name": "St Helena",
+    "lat": 38.505,
+    "lon": -122.47,
+    "kind": "town"
+   },
+   {
+    "name": "Healdsburg",
+    "lat": 38.61,
+    "lon": -122.869,
+    "kind": "town"
+   },
+   {
+    "name": "Middletown",
+    "lat": 38.752,
+    "lon": -122.615,
+    "kind": "town"
+   },
+   {
+    "name": "Sonoma",
+    "lat": 38.292,
+    "lon": -122.458,
+    "kind": "town"
+   },
+   {
+    "name": "Coffey Park",
+    "lat": 38.474,
+    "lon": -122.745,
+    "kind": "town"
+   },
+   {
+    "name": "Kenwood",
+    "lat": 38.414,
+    "lon": -122.548,
+    "kind": "town"
+   },
+   {
+    "name": "Mount St. Helena",
+    "lat": 38.669,
+    "lon": -122.633,
+    "kind": "peak"
+   },
+   {
+    "name": "Hood Mtn",
+    "lat": 38.487,
+    "lon": -122.566,
+    "kind": "peak"
+   },
+   {
+    "name": "Lake Berryessa",
+    "lat": 38.59,
+    "lon": -122.23,
+    "kind": "peak"
+   }
+  ],
+  "views": [
+   {
+    "id": "ne",
+    "name": "From the northeast, over the crest toward Santa Rosa",
+    "exag": 1.5,
+    "fov": 55,
+    "cam": [
+     22,
+     4.5,
+     38
+    ],
+    "tgt": [
+     -9,
+     0.4,
+     -6
+    ]
+   },
+   {
+    "id": "sr",
+    "name": "From Santa Rosa, looking up at the Mayacamas",
+    "exag": 1.5,
+    "fov": 62,
+    "cam": [
+     -24,
+     1.4,
+     -22
+    ],
+    "tgt": [
+     -6,
+     0.9,
+     8
+    ]
+   },
+   {
+    "id": "side",
+    "name": "Side-on from the southeast",
+    "exag": 2,
+    "fov": 45,
+    "cam": [
+     28,
+     2.8,
+     -16
+    ],
+    "tgt": [
+     -8,
+     0.5,
+     6
+    ]
+   },
+   {
+    "id": "wide",
+    "name": "Wide, from the south",
+    "exag": 2,
+    "fov": 40,
+    "cam": [
+     4,
+     32,
+     -62
+    ],
+    "tgt": [
+     -6,
+     0,
+     2
+    ]
+   },
+   {
+    "id": "down",
+    "name": "Straight down",
+    "exag": 1,
+    "fov": 40,
+    "cam": [
+     -5,
+     150,
+     0.01
+    ],
+    "tgt": [
+     -5,
+     0,
+     0
+    ]
+   }
+  ],
+  "night": true
+ }
+}

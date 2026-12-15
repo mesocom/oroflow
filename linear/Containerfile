@@ -1,0 +1,2 @@
+FROM localhost/sams-plotter-local
+RUN pip install --no-cache-dir netCDF4 h5netcdf

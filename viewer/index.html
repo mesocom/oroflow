@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oroflow viewer</title>
+<style>body{margin:0;background:#0b1726;color:#e6edf5;font-family:Inter,system-ui,sans-serif}#stage{position:relative;height:70vh}
+canvas{display:block;width:100%;height:100%}#labels{position:absolute;inset:0;pointer-events:none}.lab{position:absolute;left:0;top:0;font-size:13px;text-shadow:0 1px 3px #000}
+.peak{color:#ffe1a8}#status{position:absolute;left:12px;bottom:12px;font-size:13px;background:#0b1726cc;padding:4px 8px;border-radius:6px}</style></head>
+<body><div id="stage"><div id="labels"></div><div id="status">Loading</div></div>
+<div id="views"></div><button id="play">Play</button><input id="slider" type="range"><span id="time"></span>
+<select id="speed"><option value="1">1 min/s</option><option value="2" selected>2 min/s</option><option value="5">5 min/s</option></select>
+<select id="wlevel"></select><select id="exag"><option>1</option><option selected>1.5</option><option>2</option><option>3</option></select>
+<label><input id="vol" type="checkbox" checked>Volume</label><label><input id="trails" type="checkbox" checked>Trails</label>
+<script type="module" src="viewer.js"></script></body></html>

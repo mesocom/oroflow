@@ -1,0 +1,10 @@
+# third-party source (CM1 r21.1 tarball from NCAR; see cm1/README.md to rebuild)
+cm1/src/
+# model output, data and renders
+cm1/runs/
+cases/*/data/
+renders/
+viewer/data/
+*.npz
+*.nc
+__pycache__/

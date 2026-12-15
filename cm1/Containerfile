@@ -1,0 +1,5 @@
+# CM1 build/run image: gfortran + OpenMPI + netCDF-Fortran (Debian bookworm)
+FROM docker.io/library/debian:bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gfortran make cpp openmpi-bin libopenmpi-dev libnetcdff-dev netcdf-bin ca-certificates \
+    && rm -rf /var/lib/apt/lists/*

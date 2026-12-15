@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountain flows in 3D</title>
+<meta name="claude:search" content="Experimental 3D simulations of terrain-driven winds: lee-wave clouds and rotors downstream of Lookout and Elder Mountains near Chattanooga, and the Diablo downslope windstorm over Mount St. Helena the night of the Tubbs fire. Rendered videos, an interactive 3D viewer you can tilt and play through time, animated cross-sections, and a survey of existing mountain-wave forecast sites. A CM1 large-eddy simulation showcase and project plan for a wave forecasting website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1726;--band:#10223a;--line:#21385a;--ink:#eef3f8;--dim:#a7b6c8;--sky:#4fb3e8;--hot:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5.4vw,52px)}
+h2{font-size:clamp(23px,3.2vw,32px);margin-bottom:10px}
+h3{font-size:19px;margin:0 0 6px}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 16px}
+header p{margin:10px 0 0;color:var(--dim);max-width:74ch;font-size:17px}
+header b,.lede b{color:var(--hot);font-weight:600}
+.kicker{font:600 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--dim);margin-top:8px;max-width:90ch}
+figcaption b{color:var(--ink);font-weight:500}
+section{padding:34px 0 10px}
+.band{background:var(--band);margin-top:30px;padding-bottom:30px}
+.lede{color:var(--dim);max-width:78ch;margin:0 0 16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.look{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.look div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--dim);font-size:15px}
+.band .look div{background:#0d1c31}
+.look b{color:var(--ink);font-weight:600;display:block;margin-bottom:4px}
+#cases{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+#cases a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--band);color:var(--ink);text-decoration:none;font-weight:500}
+#cases a[aria-current=true]{background:var(--hot);border-color:var(--hot);color:#140800;font-weight:600}
+#stage{position:relative;height:min(66vh,740px,110vw);min-height:300px;background:#203450;border-radius:10px;overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;font-size:13px;font-weight:500;white-space:nowrap;color:#fff;text-shadow:0 0 3px #0b1726,0 1px 2px #0b1726}
+.lab.peak{font-style:italic;color:#ffe2b8}
+#status{position:absolute;left:10px;bottom:10px;background:rgba(11,23,38,.75);font-size:13px;padding:4px 10px;border-radius:6px;pointer-events:none}
+#views{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scroll-snap-type:x mandatory}
+#views button{flex:none;scroll-snap-align:start}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--band);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#06121f;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 0}
+#slider{flex:1 1 220px;accent-color:var(--hot);height:44px}
+#time{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+label{display:inline-flex;align-items:center;gap:8px;color:var(--dim);min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--sky)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td b{font-weight:600}
+.scroll{overflow-x:auto}
+.gap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.gap div{border-left:3px solid var(--hot);padding:4px 0 4px 12px;color:var(--dim);font-size:15px}
+.gap b{color:var(--ink);display:block;font-weight:600}
+.cost td:nth-child(n+2){font-variant-numeric:tabular-nums}
+footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Experiment, rendered on npibp</div>
+    <h1>Mountain flows in 3D</h1>
+    <p>Two first runs of a full 3D cloud model (CM1, 250 m grid, real terrain) started from HRRR soundings:
+      <b>lee waves and rotors</b> off Lookout and Elder Mountains on 16 October 2026, and the <b>Diablo windstorm</b>
+      over Mount St. Helena the night the Tubbs fire started.</p>
+  </header>
+  <figure>
+    <video src="media/chatt-heli.mp4" poster="media/chatt-heli.jpg" autoplay muted loop playsinline controls></video>
+    <figcaption><b>Helicopter view from southeast of Lookout Mountain.</b> CHATT_HELI_CAPTION</figcaption>
+  </figure>
+</div>
+
+<div class="band">
+  <section class="wrap">
+    <h2>Fly it yourself</h2>
+    <p class="lede">Drag to orbit, pinch or scroll to zoom, two fingers to pan. Play runs the model at two minutes a second;
+      the trails are air parcels released upwind, coloured by rising (warm) and sinking (blue), or by speed in the Diablo case.</p>
+    <nav id="cases" aria-label="Case"><a href="#chatt">Chattanooga lee waves</a><a href="#diablo">Diablo windstorm</a></nav>
+    <div id="stage"><div id="labels"></div><div id="status">Loading</div></div>
+    <div id="views" aria-label="Camera views"></div>
+    <div class="row">
+      <button id="play" type="button">Play</button>
+      <input id="slider" type="range" aria-label="Model time">
+    </div>
+    <div class="row"><span id="time"></span></div>
+    <div class="row">
+      <select id="speed" aria-label="Playback speed"><option value="1">1 model minute a second</option><option value="2" selected>2 minutes a second</option><option value="5">5 minutes a second</option></select>
+      <select id="wlevel" aria-label="Vertical motion layer"></select>
+      <select id="exag" aria-label="Height scale"><option value="1">Heights true to scale</option><option value="1.5">Heights 1.5 times</option><option value="2">Heights doubled</option><option value="3">Heights three times</option></select>
+      <label><input type="checkbox" id="vol" checked> Cloud or wind glow</label>
+      <label><input type="checkbox" id="trails" checked> Air trails</label>
+    </div>
+  </section>
+</div>
+
+<section class="wrap">
+  <h2>Lee waves and rotors, Chattanooga</h2>
+  <p class="lede">CHATT_LEDE</p>
+  <figure>
+    <video src="media/chatt-section.mp4" poster="media/chatt-section.jpg" muted loop playsinline controls preload="metadata"></video>
+    <figcaption><b>Slice along the wind, northwest to southeast through Elder and Lookout Mountains.</b> Colour is vertical
+      motion (red up, blue down), black lines are potential temperature (the shape of the air layers), white is cloud,
+      arrows are wind in the slice.</figcaption>
+  </figure>
+  <div class="look">CHATT_LOOK</div>
+</section>
+
+<div class="band">
+  <section class="wrap">
+    <h2>Diablo windstorm, Mayacamas Mountains</h2>
+    <p class="lede">DIABLO_LEDE</p>
+    <div class="two">
+      <figure>
+        <video src="media/diablo-3d.mp4" poster="media/diablo-3d.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><b>Over the crest toward Santa Rosa.</b> Orange glow is wind above 19 m/s (43 mph), brightest above 30 m/s;
+          trails are air released northeast of the range.</figcaption>
+      </figure>
+      <figure>
+        <video src="media/diablo-section.mp4" poster="media/diablo-section.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><b>Slice from the Sacramento Valley side over Mount St. Helena to Santa Rosa.</b> Colour is wind speed;
+          black lines are potential temperature.</figcaption>
+      </figure>
+    </div>
+    <div class="look">DIABLO_LOOK</div>
+  </section>
+</div>
+
+<section class="wrap">
+  <h2>Has anyone built this?</h2>
+  <p class="lede">Not as far as a survey of about 30 services found. Wave and downslope-wind forecasts exist in four separate
+    worlds (soaring, aviation turbulence, wildfire utilities, general weather maps), and none shows the structure of the
+    flow in 3D from a fine-scale run, or lets you move a sector onto an event.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Who</th><th>What it shows</th><th>Grid</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td><b>SkySight</b></td><td>Wave maps, an interactive wave cross-section, new 100 m AI-downscaled near-surface wind and rotor layer (not waves)</td><td>900 m models</td><td>Paid, $89 a year</td></tr>
+      <tr><td><b>TopMeteo</b></td><td>Lee-wave climb maps at four flight levels</td><td>DWD ICON-D2 class</td><td>Paid, central Europe</td></tr>
+      <tr><td><b>RASP sites</b></td><td>Vertical-motion maps and one slice, volunteer-run</td><td>WRF 4 and 1 km</td><td>Free, patchy</td></tr>
+      <tr><td><b>NOAA turbulence guidance</b></td><td>Mountain-wave turbulence folded into one hazard index</td><td>3 to 13 km</td><td>Free</td></tr>
+      <tr><td><b>Santa Ana threat index</b>, PG&amp;E, DRI</td><td>Fire-wind indices and surface wind maps; utility models are closed</td><td>1 to 3 km</td><td>Mixed</td></tr>
+      <tr><td><b>NWS relocatable fire domain</b></td><td>A movable 1.5 km nest, placed by NWS, raw data only</td><td>1.5 km</td><td>Free data</td></tr>
+      <tr><td><b>Windy, Ventusky, meteoblue</b></td><td>Horizontal wind on coarse models; no vertical motion</td><td>2 km and up</td><td>Free or paid</td></tr>
+      <tr><td><b>3D web viewers</b> (TU Wien, a hobby HRRR viewer)</td><td>Clouds and wind particles at 2 to 3 km; no waves, rotors or downslope warming</td><td>2 to 3 km</td><td>Demos</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="gap">
+    <div><b>Structure, not indices</b>Isentropes, rising and sinking air, rotors and hydraulic jumps, in 3D.</div>
+    <div><b>A sector you can move</b>Drop a sub-km run on a range or an event; nobody offers this publicly.</div>
+    <div><b>One physics for every regime</b>Waves, foehn, Diablo, Santa Ana and gap winds share Froude number and critical layers.</div>
+    <div><b>Teaching tied to real cases</b>Existing modules are static and date from 2004.</div>
+  </div>
+</section>
+
+<div class="band">
+  <section class="wrap">
+    <h2>Where this could go</h2>
+    <div class="look">
+      <div><b>Regime library</b>Owens Valley rotors (2006), Marshall fire windstorm (Boulder, 2021), Santa Ana of January 2025,
+        Columbia Gorge east wind, Smokies foehn, katabatic drainage on calm nights.</div>
+      <div><b>Cheap screening, expensive detail</b>The linear wave model runs in seconds an hour, so it can watch every range on
+        every HRRR hour and start a CM1 run only when waves or a windstorm look likely.</div>
+      <div><b>Floating sector</b>Pick a box on a map; the same pipeline fetches terrain and HRRR, picks the upwind sounding,
+        runs CM1 and publishes the 3D view.</div>
+      <div><b>Faster engines</b>GPU large-eddy codes on the RTX 4070 could cut runs to minutes; real lateral boundaries
+        (WRF-LES) for events where the weather changes during the run.</div>
+    </div>
+    <div class="scroll" style="margin-top:20px">
+    <table class="cost">
+      <thead><tr><th>Run on npibp (16 cores)</th><th>Grid</th><th>Simulated</th><th>Wall time</th></tr></thead>
+      <tbody>COST_ROWS</tbody>
+    </table>
+    </div>
+  </section>
+</div>
+
+<section class="wrap">
+  <h2>How it is made, and what it leaves out</h2>
+  <div class="look">
+    <div><b>Model</b>CM1 r21.1 large-eddy simulation, 250 m across, 50 m layers near the ground, real terrain from
+      AWS Terrain Tiles, no rain-forming ice, no sun heating the ground.</div>
+    <div><b>Air coming in</b>One HRRR analysis column upwind of the range, the same at every inflow boundary, held steady
+      in time. That isolates what the mountains do, but not the day's changes.</div>
+    <div><b>Rendering</b>Clouds and wind glow are ray-marched through the model volume in the browser (three.js); the
+      videos are the same renderer driven on npibp's GPU.</div>
+    <div><b>Status</b>Experimental and hand-run on npibp only; nothing runs on a schedule and the SAMS workers are untouched.</div>
+  </div>
+</section>
+
+<footer class="wrap">Models: CM1 (George Bryan, NCAR), HRRR (NOAA). Terrain: AWS Terrain Tiles. Rendered with three.js.</footer>
+
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

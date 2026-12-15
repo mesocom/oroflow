@@ -1,0 +1,45 @@
+# CM1 on npibp
+
+CM1 r21.1 (George Bryan, NCAR; https://www2.mmm.ucar.edu/people/bryan/cm1/) built in a container so nothing
+is installed on the host.  Experimental work runs on npibp only, never on the SAMS workers.
+
+## Build
+
+```
+mkdir -p cm1/src && cd cm1/src
+curl -LO https://www2.mmm.ucar.edu/people/bryan/cm1/cm1r21.1.tar.gz && tar xzf cm1r21.1.tar.gz
+podman build -t cm1-build -f ../Containerfile ..        # Debian bookworm: gfortran, OpenMPI, netCDF-Fortran
+```
+
+`src/Makefile` edits: uncomment the netCDF block with `OUTPUTINC = -I/usr/include`,
+`OUTPUTLIB = -L/usr/lib/x86_64-linux-gnu`; uncomment the "MPI, GNU compiler" block and use
+`-O3 -march=native`.  Then `podman run --rm -v $PWD/cm1r21.1:/w:z -w /w/src cm1-build make -j16` (about 1 min).
+
+## Run
+
+```
+tools/make_terrain.py DEM.npz NX NY DX CX_KM CY_KM BASE_M cm1/runs/NAME     # perts.dat (itern=4)
+tools/make_sounding.py HRRR.npz LAT LON RADIUS_KM BASE_M cm1/runs/NAME/input_sounding
+systemd-run --user --unit=cm1-NAME --collect --working-directory=$PWD ./cm1/run.sh cm1/runs/NAME cm1/chatt.sh 16 timax=10800.0
+```
+
+`cm1/<case>.sh` holds the namelist overrides; `tools/cm1_namelist.py` patches them into the r21.1 template.
+Use a systemd user unit, not a shell background job: runs last hours.
+
+## Setup used (both cases)
+
+- 400 x 320 cells at 250 m (100 x 80 km), 58 levels stretched from 50 m below 500 m to 350 m above 3.5 km,
+  top 15 km, Rayleigh damping above 11 km.
+- Real terrain from AWS Terrain Tiles, 1-cell Gaussian smoothing (max slope about 0.4), blended to a 6 km
+  smoothed copy over the outer 8 km, zero normal gradient in the outer 6 cells (open radiative boundaries).
+- Horizontally uniform base state from an upstream HRRR analysis column (`input_sounding`, isnd=7), f-plane
+  Coriolis with the base-state wind in geostrophic balance (`lspgrad=1`) so friction does not spin it down.
+- LES: TKE subgrid model (`sgsmodel=1`, `tconfig=2`), semi-slip surface with z0 = 0.3-0.4 m, no surface heat
+  flux, no radiation, Kessler warm-rain microphysics.
+- Adaptive time step (about 4 s for Chattanooga), output every model minute (netCDF, ~100 MB per output).
+
+## Cost on npibp (i7-13700KF, 16 MPI ranks)
+
+| Run | Grid points | Wall time per model minute | 3 h simulation |
+|---|---|---|---|
+| Chattanooga lee waves, 250 m | 7.4 M | ~43 s | ~2.2 h |
