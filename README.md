@@ -53,7 +53,12 @@ boundary.
 - The tuning is a judgement call that HRRR's upwind wind and moisture were low that afternoon; it is not
   verified against a sounding.
 
-DIABLO_RESULTS
+**Diablo / Tubbs, 2017-10-09 04Z, 250 m, 2 h from the HRRR column on the Sacramento Valley side.**
+- Flow 32-37 m/s just above the Mayacamas crests, 28-30 m/s at the lowest level (~25 m AGL) on the ridges near
+  Mount St. Helena; lee-slope downdrafts to 12-18 m/s; overturning, near-stagnant region at 2-3 km over the lee.
+- Valley floors (Calistoga, Santa Rosa) stay at 2-14 m/s, and Santa Rosa warms only ~1 K.  The real wind reached
+  the city that night: next steps are night-time surface cooling, a later or stronger HRRR column, and a check
+  against RAWS / ASOS records.
 
 ## Workflow for a case
 

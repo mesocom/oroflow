@@ -139,7 +139,10 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
 <div class="band">
   <section class="wrap">
     <h2>Diablo windstorm, Mayacamas Mountains</h2>
-    <p class="lede">DIABLO_LEDE</p>
+    <p class="lede">The night of 8 to 9 October 2017, when the Tubbs fire ran from near Calistoga into Santa Rosa. Started from
+      the 9 pm PDT HRRR column on the Sacramento Valley side and run for two hours, CM1 speeds the north-northeast flow over
+      the Mayacamas to <b>32 to 37 m/s</b> (70 to 80 mph) just above the ridges and <b>28 to 30 m/s</b> in the lowest 25 m on the
+      crests around Mount St. Helena. Under the jet, air plunges down the lee slopes at up to 12 to 18 m/s.</p>
     <div class="two">
       <figure>
         <video src="media/diablo-3d.mp4" poster="media/diablo-3d.jpg" muted loop playsinline controls preload="metadata"></video>
@@ -147,12 +150,28 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
           trails are air released northeast of the range.</figcaption>
       </figure>
       <figure>
-        <video src="media/diablo-section.mp4" poster="media/diablo-section.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><b>Slice from the Sacramento Valley side over Mount St. Helena to Santa Rosa.</b> Colour is wind speed;
-          black lines are potential temperature.</figcaption>
+        <video src="media/diablo-side.mp4" poster="media/diablo-side.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><b>Low from the southeast, along the range.</b> The jet stays glued to the crests near Mount St. Helena
+          while the trails sweep over Calistoga.</figcaption>
       </figure>
     </div>
-    <div class="look">DIABLO_LOOK</div>
+    <figure style="margin-top:18px">
+      <video src="media/diablo-section.mp4" poster="media/diablo-section.jpg" muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>Slice from the Sacramento Valley side over Mount St. Helena to Santa Rosa.</b> Colour is wind speed;
+        black lines are potential temperature; arrows are wind in the slice. Watch the layers dive down the lee slope over a
+        nearly calm Calistoga.</figcaption>
+    </figure>
+    <div class="look">
+      <div><b>The layers dive</b>The black lines bunched over the crest drop steeply down the lee slope: the stable layer acts
+        as a lid and the flow over the ridge goes hydraulic, like water over a weir.</div>
+      <div><b>Breaking aloft</b>At 2 to 3 km above the lee slope the flow almost stops and overturns. That dead zone reflects
+        energy back down and is what makes the wind under it so strong.</div>
+      <div><b>Ridges, not valley floors</b>In this run the jet scours the crests and upper lee slopes, but the valley floors at
+        Calistoga and Santa Rosa stay at 2 to 14 m/s. The real wind reached the city that night; the run leaves out the
+        night-time cooling and the changing synoptic flow, and has not been checked against station records yet.</div>
+      <div><b>Warm, dry lee</b>Air at Santa Rosa warms about 1 K as air from aloft replaces it, the start of the
+        drying that makes Diablo nights dangerous.</div>
+    </div>
   </section>
 </div>
 
@@ -202,7 +221,7 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
       <thead><tr><th>Run on npibp (16 cores)</th><th>Grid</th><th>Simulated</th><th>Wall time</th></tr></thead>
       <tbody>
         <tr><td>Chattanooga lee waves</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>3 h</td><td>about 2 h 10 min</td></tr>
-        <tr><td>Diablo windstorm</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>2 h</td><td>DIABLO_WALL</td></tr>
+        <tr><td>Diablo windstorm</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>2 h</td><td>about 1 h 30 min</td></tr>
         <tr><td>3D video, 640 frames at 1080p</td><td>GPU, headless browser</td><td>&nbsp;</td><td>about 2 min</td></tr>
         <tr><td>Same box at 500 m (estimate)</td><td>1.9 M points, same layers</td><td>3 h</td><td>about 30 min</td></tr>
       </tbody>

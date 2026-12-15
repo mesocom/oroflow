@@ -43,3 +43,4 @@ Use a systemd user unit, not a shell background job: runs last hours.
 | Run | Grid points | Wall time per model minute | 3 h simulation |
 |---|---|---|---|
 | Chattanooga lee waves, 250 m | 7.4 M | ~43 s | ~2.2 h |
+| Diablo windstorm, 250 m (2 h simulated) | 7.4 M | ~45 s | ~1.5 h for 2 h |

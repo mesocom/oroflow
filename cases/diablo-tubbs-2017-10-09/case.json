@@ -140,6 +140,38 @@
   ],
   "views": [
    {
+    "id": "wide",
+    "name": "Wide, from the south",
+    "exag": 2,
+    "fov": 45,
+    "cam": [
+     2,
+     14,
+     -38
+    ],
+    "tgt": [
+     -5,
+     0,
+     5
+    ]
+   },
+   {
+    "id": "side",
+    "name": "Side-on from the southeast",
+    "exag": 2,
+    "fov": 50,
+    "cam": [
+     15,
+     4.0,
+     -10
+    ],
+    "tgt": [
+     -6,
+     0.6,
+     6
+    ]
+   },
+   {
     "id": "ne",
     "name": "From the northeast, over the crest toward Santa Rosa",
     "exag": 1.5,
@@ -169,38 +201,6 @@
      -6,
      0.9,
      8
-    ]
-   },
-   {
-    "id": "side",
-    "name": "Side-on from the southeast",
-    "exag": 2,
-    "fov": 50,
-    "cam": [
-     15,
-     4.0,
-     -10
-    ],
-    "tgt": [
-     -6,
-     0.6,
-     6
-    ]
-   },
-   {
-    "id": "wide",
-    "name": "Wide, from the south",
-    "exag": 2,
-    "fov": 45,
-    "cam": [
-     2,
-     14,
-     -38
-    ],
-    "tgt": [
-     -5,
-     0,
-     5
     ]
    },
    {
