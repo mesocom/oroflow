@@ -75,8 +75,10 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
       over Mount St. Helena the night the Tubbs fire started.</p>
   </header>
   <figure>
-    <video src="media/chatt-heli.mp4" poster="media/chatt-heli.jpg" autoplay muted loop playsinline controls></video>
-    <figcaption><b>Helicopter view from southeast of Lookout Mountain.</b> CHATT_HELI_CAPTION</figcaption>
+    <video src="media/chatt-wide.mp4" poster="media/chatt-wide.jpg" autoplay muted loop playsinline controls></video>
+    <figcaption><b>From high above Ringgold, looking northwest over Chattanooga to Lookout and Elder Mountains,</b>
+      3:20 to 6 pm EDT at five model minutes a second, heights doubled. Rows of wave cloud sit on the wave crests downstream
+      of the ridges; the trails are air released upwind, warm where it rises and blue where it sinks.</figcaption>
   </figure>
 </div>
 
@@ -105,14 +107,33 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
 
 <section class="wrap">
   <h2>Lee waves and rotors, Chattanooga</h2>
-  <p class="lede">CHATT_LEDE</p>
-  <figure>
-    <video src="media/chatt-section.mp4" poster="media/chatt-section.jpg" muted loop playsinline controls preload="metadata"></video>
-    <figcaption><b>Slice along the wind, northwest to southeast through Elder and Lookout Mountains.</b> Colour is vertical
-      motion (red up, blue down), black lines are potential temperature (the shape of the air layers), white is cloud,
-      arrows are wind in the slice.</figcaption>
-  </figure>
-  <div class="look">CHATT_LOOK</div>
+  <p class="lede">Started from the 4 pm HRRR sounding over the Cumberland Plateau, upwind, with the low-level wind
+    raised 25 percent and the moist layer 4 percent closer to saturation: HRRR had both too weak that day, and as-is it
+    makes the waves but almost no cloud. CM1 builds a trapped lee-wave train within about 20 minutes and holds it for
+    three hours, with crests a median <b>6.0 km</b> apart (half of them 5.3 to 7.0 km; the satellite saw 6.1 to 8.7 km),
+    cloud caps at 1.0 to 1.5 km and updrafts of 3 to 6 m/s.</p>
+  <div class="two" style="margin-bottom:18px">
+    <figure>
+      <video src="media/chatt-heli.mp4" poster="media/chatt-heli.jpg" muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>Low helicopter view from southeast of Lookout,</b> looking up at the cloud bases, heights 2.2 times.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/chatt-section.mp4" poster="media/chatt-section.jpg" muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>Slice along the wind, northwest to southeast past Elder and over Lookout.</b> Colour is vertical motion
+        (red up, blue down), black lines are potential temperature (the air layers), white is cloud, arrows are wind in the slice.</figcaption>
+    </figure>
+  </div>
+  <div class="look">
+    <div><b>The air layers ripple</b>The black lines dip in the lee of Lookout and rise again every 6 km or so. Cloud forms
+      only at the tops of the ripples, where the moist layer is lifted past saturation, so the clouds stand still while the
+      air blows through them.</div>
+    <div><b>Trapped, not leaking up</b>The waves stay below about 2.5 km: the stable layer at 1 km under faster wind aloft
+      reflects them back down, which is why they run 30 km downstream instead of fading.</div>
+    <div><b>Rotors</b>Under the strongest crests the low-level wind turns around: in 7 to 9 percent of the domain the lowest
+      400 m blows backward at up to 4 to 6 m/s. That is the rough air pilots feel below wave clouds.</div>
+    <div><b>Compare with your video</b>The cloud caps should appear 1 to 2 km downstream of Lookout's crest and over the
+      Chattanooga Valley, with clear slots every 6 km toward Ooltewah.</div>
+  </div>
 </section>
 
 <div class="band">
@@ -122,7 +143,7 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     <div class="two">
       <figure>
         <video src="media/diablo-3d.mp4" poster="media/diablo-3d.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><b>Over the crest toward Santa Rosa.</b> Orange glow is wind above 19 m/s (43 mph), brightest above 30 m/s;
+        <figcaption><b>Over the crest toward Santa Rosa.</b> Orange glow is wind above 26 m/s (58 mph), brightest above 33 m/s;
           trails are air released northeast of the range.</figcaption>
       </figure>
       <figure>
@@ -179,7 +200,12 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     <div class="scroll" style="margin-top:20px">
     <table class="cost">
       <thead><tr><th>Run on npibp (16 cores)</th><th>Grid</th><th>Simulated</th><th>Wall time</th></tr></thead>
-      <tbody>COST_ROWS</tbody>
+      <tbody>
+        <tr><td>Chattanooga lee waves</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>3 h</td><td>about 2 h 10 min</td></tr>
+        <tr><td>Diablo windstorm</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>2 h</td><td>DIABLO_WALL</td></tr>
+        <tr><td>3D video, 640 frames at 1080p</td><td>GPU, headless browser</td><td>&nbsp;</td><td>about 2 min</td></tr>
+        <tr><td>Same box at 500 m (estimate)</td><td>1.9 M points, same layers</td><td>3 h</td><td>about 30 min</td></tr>
+      </tbody>
     </table>
     </div>
   </section>

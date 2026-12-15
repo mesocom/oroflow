@@ -44,19 +44,28 @@ def main():
 
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(H, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{port}/index.html?{query}&render=1&port={port}"
+    url = f"http://127.0.0.1:{port}/index.html?{query}&render=1&port={port}&v={int(time.time())}"
+    profile = f"/var/tmp/oroflow-chrome-{os.getpid()}"
     chrome = subprocess.Popen(["flatpak", "run", "com.google.Chrome", "--headless=new", "--use-angle=vulkan",
                                "--enable-features=Vulkan", "--enable-gpu", "--ignore-gpu-blocklist",
-                               "--disable-gpu-watchdog", "--user-data-dir=/var/tmp/oroflow-chrome",
+                               "--disable-gpu-watchdog", "--js-flags=--expose-gc", f"--user-data-dir={profile}",
                                "--window-size=800,600", url],
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     t0 = time.time()
     ok = done.wait(limit)
-    chrome.terminate()
+    # flatpak run does not pass signals to the sandboxed browser: stop the Chrome that owns this profile
+    for pid in subprocess.run(["pgrep", "-f", "--", f"--user-data-dir={profile}"], capture_output=True, text=True).stdout.split():
+        try:
+            cmd = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+            if cmd and cmd[0].endswith(b"/chrome") and not any(a.startswith(b"--type=") for a in cmd):
+                os.kill(int(pid), 15)
+        except (OSError, ValueError):
+            pass
     try:
-        chrome.wait(10)
+        chrome.wait(15)
     except subprocess.TimeoutExpired:
         chrome.kill()
+    subprocess.run(["rm", "-rf", profile])
     srv.shutdown()
     print(f"{'done' if ok else 'TIMEOUT'}: {state['n']} frames in {time.time() - t0:.0f} s {state['msg']}")
 

@@ -28,7 +28,7 @@ def put(path, arr):
         fh.write(np.ascontiguousarray(arr).tobytes())
 
 
-def relief(z, dx, lo, hi):
+def relief(z, dx, lo, hi, palette='green'):
     gy, gx = np.gradient(z, dx)
     az, alt = math.radians(315), math.radians(45)
     slope = np.arctan(np.hypot(gx, gy))
@@ -36,6 +36,8 @@ def relief(z, dx, lo, hi):
     hs = np.clip(np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect), 0, 1)
     t = np.clip((z - lo) / (hi - lo), 0, 1)[..., None]
     c0, c1, c2 = np.array([86, 108, 78]), np.array([122, 128, 90]), np.array([176, 162, 132])
+    if palette == 'dry':      # California in October: golden grass low, oak and chaparral higher
+        c0, c1, c2 = np.array([178, 158, 108]), np.array([132, 128, 88]), np.array([104, 104, 82])
     col = np.where(t < 0.5, c0 + (c1 - c0) * (t / 0.5), c1 + (c2 - c1) * ((t - 0.5) / 0.5))
     water = (z <= lo + 1.0)[..., None]
     col = np.where(water, np.array([58, 84, 112]), col)
@@ -96,7 +98,7 @@ def main():
     zter = (zs[np.ix_(jj, ii)] * 1000 + base).astype(np.float32)
     put(os.path.join(out, "terrain.bin.gz"), np.clip(zter, 0, 65535).astype(np.uint16))
     zfull = zs * 1000 + base
-    Image.fromarray(relief(zfull, dxk * 1000, base, base + float(zs.max()) * 1000)[::-1]).save(os.path.join(out, "terrain.png"))
+    Image.fromarray(relief(zfull, dxk * 1000, base, base + float(zs.max()) * 1000, v3.get('palette', 'green'))[::-1]).save(os.path.join(out, "terrain.png"))
     lat0, lon0 = float(ter["lat0"]), float(ter["lon0"])
     km = lambda la, lo: [round((lo - lon0) * 111.2 * math.cos(math.radians(lat0)), 2), round((la - lat0) * 111.2, 2)]
     x0 = ox + (ii[0] + 0.5) * dxk
@@ -128,6 +130,9 @@ def main():
             vol = regrid(d["qc"]) * 1000.0
         else:
             vol = np.hypot(u, v)
+            gf = v3.get("glow_from")
+            if gf:                                  # never drawn below the glow threshold: store zeros (compresses)
+                vol = np.where(vol < 0.95 * gf, 0.0, vol)
         vb = np.clip(vol / v3["vol_max"] * 255, 0, 255).astype(np.uint8)
         ws = [np.clip(level(w, zl) / v3["w_max"] * 127, -127, 127).astype(np.int8) for zl in v3["w_levels_m"]]
         buf = np.concatenate([vb.ravel(), np.stack(ws).view(np.uint8).ravel()])

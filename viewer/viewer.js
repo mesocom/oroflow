@@ -216,7 +216,7 @@ function makeVolume(m) {
       volA: { value: empty }, volB: { value: empty }, ground: { value: groundTex }, mixT: { value: 0 },
       camObj: { value: new THREE.Vector3() }, scaleKm: { value: new THREE.Vector3() },
       sunObj: { value: new THREE.Vector3(0, 1, 0) }, litColor: { value: SKY.lit }, shadeColor: { value: SKY.shade },
-      hazeColor: { value: SKY.haze }, hazeKm: { value: 160 }, sigma: { value: glow ? 0.9 : 9.0 },
+      hazeColor: { value: SKY.haze }, hazeKm: { value: 160 }, sigma: { value: glow ? 1.5 : 9.0 },
       steps: { value: RENDER ? 520 : MOBILE ? 110 : 200 }, maxKm: { value: 110 },
       mode: { value: glow ? 1 : 0 }, thresh: { value: glow ? (m.glow_from || 20) / m.vol_max : 0 },
     },
@@ -421,7 +421,7 @@ function applyTime(minutes) {
   const day = s.el > 4;
   const lv = day ? s.v : new THREE.Vector3(-0.35, 0.55, 0.45).normalize();
   sun.position.copy(lv).multiplyScalar(100);
-  sun.intensity = day ? 1.5 + Math.min(1, s.el / 30) : S.m.night ? 1.1 : 1.9;
+  sun.intensity = day ? 1.5 + Math.min(1, s.el / 30) : S.m.night ? 2.0 : 1.9;
   const sc = vol.scale;
   u.sunObj.value.set(lv.x / sc.x, lv.y / sc.y, lv.z / sc.z).normalize();
   updateTrails(i + f);
@@ -459,7 +459,7 @@ function resize() {
 }
 
 function makeSky(night) {
-  const top = new THREE.Color(night ? '#08111f' : '#4a78b0'), hor = new THREE.Color(night ? '#2a3954' : '#c9d6e3');
+  const top = new THREE.Color(night ? '#0a1426' : '#4a78b0'), hor = new THREE.Color(night ? '#3b4d6e' : '#c9d6e3');
   sky = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { top: { value: top }, hor: { value: hor } },
@@ -534,8 +534,12 @@ async function renderVideo() {
     g.font = `400 ${Math.round(22 * sc)}px Inter, DejaVu Sans, sans-serif`;
     g.fillStyle = '#9fb4cc';
     g.fillText(`${fmt.format(clock(S.t))}  ·  model minute ${S.t.toFixed(0)}  ·  CM1 250 m`, 40 * sc, H - 32 * sc);
+    if (globalThis.gc && k % 10 === 0) globalThis.gc();
     const blob = await new Promise((r) => c2.toBlob(r, 'image/png'));
-    await fetch(`http://127.0.0.1:${port}/frame/${String(k).padStart(5, '0')}`, { method: 'POST', body: blob });
+    for (let tries = 0; ; tries++) {
+      try { await fetch(`http://127.0.0.1:${port}/frame/${String(k).padStart(5, '0')}`, { method: 'POST', body: blob }); break; }
+      catch (e) { if (tries > 5) throw e; await new Promise((r) => setTimeout(r, 1000)); }
+    }
   }
   await fetch(`http://127.0.0.1:${port}/done`, { method: 'POST', body: String(n) });
 }
@@ -574,7 +578,7 @@ async function main() {
     controls.maxDistance = 260;
     controls.zoomSpeed = 1.2;
     controls.addEventListener('change', () => { S.needs = true; });
-    amb = m.night ? new THREE.HemisphereLight(new THREE.Color('#6f86b0'), new THREE.Color('#2b2c33'), 0.9)
+    amb = m.night ? new THREE.HemisphereLight(new THREE.Color('#9fb3d8'), new THREE.Color('#4a4740'), 1.5)
                   : new THREE.HemisphereLight(new THREE.Color('#bcd3ea'), new THREE.Color('#5b5a48'), 1.2);
     sun = new THREE.DirectionalLight(new THREE.Color(m.night ? '#b9c8ff' : '#fff2dc'), 2);
     scene.add(amb, sun);

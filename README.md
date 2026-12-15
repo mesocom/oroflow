@@ -42,6 +42,19 @@ That isolates the terrain response (good for teaching, and for waves and windsto
 profile) but leaves out synoptic changes, surface heating and cooling, and inflow that varies along the
 boundary.
 
+## Results so far (2026-12-15)
+
+**Chattanooga, 2026-10-16, 250 m, 3 h from the 4 pm EDT HRRR column over the Cumberland Plateau.**
+- HRRR as-is (`chatt-250`, stopped at minute 54): a clear lee-wave train but only 1-2 % of columns cloudy.
+- Tuned (`chatt-tuned`, low-level wind x1.25, RH +4 % below 2.5 km): trapped waves within ~20 min that hold
+  for 3 h.  Crest spacing median 6.0 km (IQR 5.3-7.0, n=55) against 6.1-8.7 km on GOES and 5.7-7.1 km from the
+  linear model; cloud caps 1.0-1.5 km MSL on 11-17 % of columns; w up to 4-6 m/s; the lowest ~400 m blows
+  backward (rotor) in 7-9 % of columns, down to -4 to -6 m/s.
+- The tuning is a judgement call that HRRR's upwind wind and moisture were low that afternoon; it is not
+  verified against a sounding.
+
+DIABLO_RESULTS
+
 ## Workflow for a case
 
 1. Terrain and HRRR: `tools/fetch_dem.py`, `tools/fetch_hrrr.py` (env vars set the box).
@@ -59,7 +72,7 @@ boundary.
 - **Forecast mode**: screen every HRRR hour with the linear model (seconds per range); start a CM1 run only when
   it flags strong waves or a downslope regime (high amplitude, low Froude number, critical layer).
 - **Floating sector**: box picked on a map -> HRRR crop + DEM + upstream sounding -> CM1 at 250-500 m -> export.
-  At 500 m the same 100 x 80 km box costs about an eighth of the 250 m run.
+  At 500 m the same 100 x 80 km box costs a quarter (same layers) to an eighth (coarser layers) of the 250 m run.
 - **Faster solvers to evaluate**: GPU LES codes (for example NCAR FastEddy) on the RTX 4070; nested WRF-LES
   with real lateral boundaries for events where the synoptic flow changes.
 - **Site**: case pages like the morning demo (video + interactive 3D + cross-section), a range picker, and
