@@ -1,0 +1,2 @@
+FROM localhost/lw-local:latest
+RUN pip install --no-cache-dir rasterio==1.4.3 pyproj

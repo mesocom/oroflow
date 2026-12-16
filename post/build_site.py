@@ -6,6 +6,7 @@ Binary .gz files become {"encoding":"gzip+base64","data":...} JSON (the artifact
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,15 +26,20 @@ def main():
     shutil.copytree(os.path.join(ROOT, "viewer", "vendor"), os.path.join(OUT, "vendor"))
     media = os.path.join(ROOT, "renders", "media")
     os.makedirs(os.path.join(OUT, "media"))
-    for f in sorted(os.listdir(media)):
-        if f.split(".")[0] in ("chatt-wide", "chatt-heli", "chatt-section", "diablo-3d", "diablo-side", "diablo-section"):
-            src, dst = os.path.join(media, f), os.path.join(OUT, "media", f)
-            if f.endswith(".mp4") and os.path.getsize(src) > WEB_MAX:
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", "scale=1280:-2",
-                                "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-pix_fmt", "yuv420p",
-                                "-movflags", "+faststart", "-an", dst], check=True)
-            else:
-                shutil.copy(src, dst)
+    # copy exactly the media files the page references
+    html = open(os.path.join(ROOT, "site", "index.html")).read()
+    wanted = sorted(set(re.findall(r'media/([\w.-]+\.(?:mp4|jpg|png))', html)))
+    missing = [f for f in wanted if not os.path.exists(os.path.join(media, f))]
+    if missing:
+        sys.exit("missing media: " + ", ".join(missing))
+    for f in wanted:
+        src, dst = os.path.join(media, f), os.path.join(OUT, "media", f)
+        if f.endswith(".mp4") and os.path.getsize(src) > WEB_MAX:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", "scale=1280:-2",
+                            "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-pix_fmt", "yuv420p",
+                            "-movflags", "+faststart", "-an", dst], check=True)
+        else:
+            shutil.copy(src, dst)
     for spec in sys.argv[1:]:
         cid, src = spec.split("=", 1)
         dst = os.path.join(OUT, "data", cid)

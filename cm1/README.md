@@ -36,6 +36,7 @@ Use a systemd user unit, not a shell background job: runs last hours.
   Coriolis with the base-state wind in geostrophic balance (`lspgrad=1`) so friction does not spin it down.
 - LES: TKE subgrid model (`sgsmodel=1`, `tconfig=2`), semi-slip surface with z0 = 0.3-0.4 m, no surface heat
   flux, no radiation, Kessler warm-rain microphysics.
+- No initial perturbation (`iinit=0`, `irandp=0`); runs before 2026-12-16 had the default warm bubble.
 - Adaptive time step (about 4 s for Chattanooga), output every model minute (netCDF, ~100 MB per output).
 
 ## Cost on npibp (i7-13700KF, 16 MPI ranks)
@@ -44,3 +45,4 @@ Use a systemd user unit, not a shell background job: runs last hours.
 |---|---|---|---|
 | Chattanooga lee waves, 250 m | 7.4 M | ~43 s | ~2.2 h |
 | Diablo windstorm, 250 m (2 h simulated) | 7.4 M | ~45 s | ~1.5 h for 2 h |
+| Chattanooga 2026-12-15 morning, 250 m | 7.4 M | ~45 s (with Blender on the GPU) | ~2.3 h |

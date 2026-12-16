@@ -1,0 +1,278 @@
+{
+ "title": "Lee waves over Chattanooga, 15 Dec 2026 (morning)",
+ "base_m": 190,
+ "start": "2026-12-15T15:00:00",
+ "tz": "America/New_York",
+ "ztop_km": 4.5,
+ "style": "wave",
+ "section": {
+  "from": [
+   -24.3,
+   33.7
+  ],
+  "to": [
+   31.7,
+   -22.3
+  ],
+  "xlabel": "distance along the wind, northwest to southeast (km)"
+ },
+ "labels": [
+  {
+   "name": "Walden Ridge",
+   "at_km": 24.7
+  },
+  {
+   "name": "Signal Mtn",
+   "at_km": 35.8
+  },
+  {
+   "name": "Chattanooga",
+   "at_km": 44.0
+  },
+  {
+   "name": "Missionary Ridge",
+   "at_km": 49.8
+  }
+ ],
+ "view3d": {
+  "volume": "qc",
+  "vol_max": 0.35,
+  "z_top_m": 4200,
+  "dz_m": 100,
+  "w_levels_m": [
+   1000,
+   1500,
+   2000,
+   3000
+  ],
+  "w_max": 4.0,
+  "seeds": {
+   "line": [
+    [
+     -15.3,
+     4.7
+    ],
+    [
+     9.1,
+     18.7
+    ]
+   ],
+   "z_agl_m": [
+    150,
+    500,
+    1000
+   ],
+   "n": 22,
+   "every_min": 3,
+   "life_min": 32
+  },
+  "places": [
+   {
+    "name": "Chattanooga",
+    "lat": 35.046,
+    "lon": -85.309,
+    "kind": "town"
+   },
+   {
+    "name": "Cleveland",
+    "lat": 35.159,
+    "lon": -84.877,
+    "kind": "town"
+   },
+   {
+    "name": "Dalton",
+    "lat": 34.77,
+    "lon": -84.97,
+    "kind": "town"
+   },
+   {
+    "name": "Jasper",
+    "lat": 35.074,
+    "lon": -85.626,
+    "kind": "town"
+   },
+   {
+    "name": "Dunlap",
+    "lat": 35.371,
+    "lon": -85.39,
+    "kind": "town"
+   },
+   {
+    "name": "Trenton",
+    "lat": 34.872,
+    "lon": -85.509,
+    "kind": "town"
+   },
+   {
+    "name": "LaFayette",
+    "lat": 34.705,
+    "lon": -85.282,
+    "kind": "town"
+   },
+   {
+    "name": "Signal Mtn",
+    "lat": 35.122,
+    "lon": -85.343,
+    "kind": "town"
+   },
+   {
+    "name": "South Pittsburg",
+    "lat": 35.012,
+    "lon": -85.704,
+    "kind": "town"
+   },
+   {
+    "name": "Ringgold",
+    "lat": 34.916,
+    "lon": -85.109,
+    "kind": "town"
+   },
+   {
+    "name": "Ooltewah",
+    "lat": 35.07,
+    "lon": -85.06,
+    "kind": "town"
+   },
+   {
+    "name": "Elder Mtn",
+    "lat": 35.0722,
+    "lon": -85.3652,
+    "kind": "peak"
+   },
+   {
+    "name": "Lookout Mtn",
+    "lat": 35.009,
+    "lon": -85.343,
+    "kind": "peak"
+   },
+   {
+    "name": "Raccoon Mtn",
+    "lat": 35.03,
+    "lon": -85.45,
+    "kind": "peak"
+   },
+   {
+    "name": "Missionary Ridge",
+    "lat": 35.02,
+    "lon": -85.25,
+    "kind": "peak"
+   }
+  ],
+  "views": [
+   {
+    "id": "heli2",
+    "name": "Low helicopter, southeast of Lookout",
+    "exag": 2.2,
+    "fov": 58,
+    "cam": [
+     18,
+     1.3,
+     -16
+    ],
+    "tgt": [
+     2,
+     1.2,
+     2
+    ]
+   },
+   {
+    "id": "heli",
+    "name": "Helicopter, southeast of Lookout",
+    "exag": 2.2,
+    "fov": 50,
+    "cam": [
+     24,
+     2.4,
+     -22
+    ],
+    "tgt": [
+     2,
+     1.0,
+     2
+    ]
+   },
+   {
+    "id": "under",
+    "name": "Under the wave clouds",
+    "exag": 2.2,
+    "fov": 70,
+    "cam": [
+     12,
+     0.75,
+     -6
+    ],
+    "tgt": [
+     2,
+     1.5,
+     3
+    ]
+   },
+   {
+    "id": "elder",
+    "name": "From Elder Mountain, looking downwind",
+    "exag": 2.2,
+    "fov": 60,
+    "cam": [
+     1.2,
+     0.85,
+     4.4
+    ],
+    "tgt": [
+     14,
+     1.1,
+     -6
+    ]
+   },
+   {
+    "id": "side",
+    "name": "Side-on, along the ridge",
+    "exag": 2.2,
+    "fov": 45,
+    "cam": [
+     34,
+     2.2,
+     20
+    ],
+    "tgt": [
+     4,
+     0.9,
+     -4
+    ]
+   },
+   {
+    "id": "wide",
+    "name": "Wide, from the southeast",
+    "exag": 2,
+    "fov": 40,
+    "cam": [
+     30,
+     19,
+     -31
+    ],
+    "tgt": [
+     2,
+     0.25,
+     2
+    ]
+   },
+   {
+    "id": "down",
+    "name": "Straight down",
+    "exag": 1,
+    "fov": 40,
+    "cam": [
+     3,
+     150,
+     0.01
+    ],
+    "tgt": [
+     3,
+     0,
+     0
+    ]
+   }
+  ],
+  "start_min": 90
+ },
+ "notes": "CM1 250 m from the 15Z HRRR column at 35.25 N 85.7 W (Cumberland Plateau, upwind in NW flow), as-is (no tuning). See NOTES.md."
+}
