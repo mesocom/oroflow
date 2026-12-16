@@ -25,8 +25,8 @@ from mathutils import Vector
 A = sys.argv[sys.argv.index("--") + 1:]
 
 
-def opt(name, default=None, cast=str):
-    return cast(A[A.index(name) + 1]) if name in A else default
+def opt(name, default=None, cast=str):   # last occurrence wins, so a shot can override shared args
+    return cast(A[len(A) - 1 - A[::-1].index(name) + 1]) if name in A else default
 
 
 def vec(s):
@@ -67,9 +67,9 @@ sc.cycles.samples = opt("--samples", 64, int)
 sc.cycles.use_denoising = True
 sc.cycles.denoiser = "OPTIX"
 sc.cycles.max_bounces = 8
-sc.cycles.volume_bounces = 4
+sc.cycles.volume_bounces = opt("--vbounces", 4, int)
 sc.cycles.transparent_max_bounces = 4
-sc.cycles.volume_step_rate = 1.0
+sc.cycles.volume_step_rate = opt("--step-rate", 1.0, float)
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
@@ -317,7 +317,7 @@ json.dump(labels, open(os.path.join(OUT, "labels.json"), "w"))
 
 # ---------------------------------------------------------------- haze: mist pass mixed toward the horizon colour
 sc.view_layers[0].use_pass_mist = True
-world.mist_settings.start = 4.0; world.mist_settings.depth = opt("--mist-depth", 160.0, float); world.mist_settings.falloff = "QUADRATIC"
+world.mist_settings.start = opt("--mist-start", 4.0, float); world.mist_settings.depth = opt("--mist-depth", 160.0, float); world.mist_settings.falloff = "QUADRATIC"
 sc.render.use_compositing = True
 try:   # Blender 5: compositor node group on the scene
     ng = bpy.data.node_groups.new("comp", "CompositorNodeTree"); sc.compositing_node_group = ng

@@ -11,7 +11,7 @@ B="--meta renders/blender/dec15-am --case $C/case.json --dem $O/data/dem150.npz 
    --tex $O/data/s2_20261025_wide.png --texbox 34.48973,35.57026,-86.19953,-84.55047 --air 0 --haze 0.5
    --sky MULTIPLE_SCATTERING --density 1200 --qc-min 0.03"
 T="Lee waves over Chattanooga, 15 Dec 2026"
-for spec in "dec15-top|--cam 3,-5.01,140 --tgt 3,-5,0 --fov 40 --exag 1.0 --res 1250x1000 --samples 24 --start 10 --end 180 --fpm 2" \
+for spec in "dec15-top|--cam 3,-5.01,140 --tgt 3,-5,0 --fov 40 --exag 1.0 --res 1250x1000 --samples 24 --start 10 --end 180 --fpm 2 --mist-start 110" \
             "dec15-hero|--cam 26,-20,3.0 --tgt 0,6,0.2 --fov 42 --exag 1.5 --res 1920x1080 --samples 32 --start 10 --end 180 --fpm 2 --orbit 16"; do
   n=${spec%%|*}; a=${spec#*|}
   ~/.local/bin/blender -b --factory-startup --python post/blender_scene.py -- $B --out renders/blender/$n $a 2>&1 \

@@ -22,4 +22,14 @@ scans), `tools/hrrr_profile.py`, `tools/goes_sheet.py`.  Figure: `dec15-bands.pn
 Caveat: 0.5 km pixels and 5-minute steps; a check against the owner's own video (do the clouds hold still
 or move along the bands?) would settle the afternoon.
 
-CM1 run of the morning: `cm1/runs/dec15-am` (15Z HRRR column at 35.25 N, 85.7 W, Fr ~1.0).
+CM1 run of the morning: `cm1/runs/dec15-am` (15Z HRRR column at 35.25 N, 85.7 W, Fr ~1.0, untuned, iinit=0).
+
+## Model against satellite (`tools/model_bands.py ... --w 1.0`)
+
+- Vertical motion at 1 km in the same 30 x 24 km box: stationary wave train, crests 7-17 deg (NNE-SSW),
+  5-6 km apart to minute ~100, then a 3 km mode dominates; peak/ring 6-9 (strongly banded).
+  Matches the morning GOES bands in direction, spacing and stationarity.
+- Weak: w rms 0.2 m/s, max ~1 m/s (Oct 16 tuned: 0.6 rms, up to 3.4).  Cloud on <1 % of the box, mostly caps
+  on Walden Ridge and Lookout; GOES had wave cloud across the county, so HRRR's moist layer was likely too dry
+  (as on Oct 16).  A tuned run (RH +4 %, wind x1.25 like `chatt-tuned`) is the obvious next test.
+- The first start of this run had CM1's default warm bubble (iinit=1): a round cloud drifting SE; restarted.

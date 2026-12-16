@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mountain flows in 3D</title>
-<meta name="claude:search" content="Experimental 3D simulations of terrain-driven winds: lee-wave clouds and rotors downstream of Lookout and Elder Mountains near Chattanooga, and the Diablo downslope windstorm over Mount St. Helena the night of the Tubbs fire. Rendered videos, an interactive 3D viewer you can tilt and play through time, animated cross-sections, and a survey of existing mountain-wave forecast sites. A CM1 large-eddy simulation showcase and project plan for a wave forecasting website.">
+<meta name="claude:search" content="Experimental 3D simulations of terrain-driven winds near Chattanooga and in Northern California: lee-wave clouds and rotors off Lookout and Elder Mountains on 16 October 2026, path-traced in Blender on the GPU over real terrain; a GOES-19 and model check of whether the cloud bands of 15 December 2026 were lee waves or cloud streets; and the Diablo windstorm over Mount St. Helena the night of the Tubbs fire. Videos, an interactive 3D viewer, cross-sections and a survey of prior art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,8 @@ header b,.lede b{color:var(--hot);font-weight:600}
 .kicker{font:600 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
 video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
 figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:10px}
+#dec15{padding-top:56px}
 figcaption{font-size:14px;color:var(--dim);margin-top:8px;max-width:90ch}
 figcaption b{color:var(--ink);font-weight:500}
 section{padding:34px 0 10px}
@@ -72,7 +74,7 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     <h1>Mountain flows in 3D</h1>
     <p>A full 3D cloud model (CM1, 250 m grid, real terrain) started from HRRR soundings, rendered with Blender's
       path tracer on npibp's GPU over real terrain and an autumn Sentinel-2 photo: <b>lee waves and rotors</b> off Lookout
-      and Elder Mountains on 16 October 2026, <b>yesterday's waves</b> on 15 December, and the <b>Diablo windstorm</b> over
+      and Elder Mountains on 16 October 2026, <b>the waves of 15 December</b>, and the <b>Diablo windstorm</b> over
       Mount St. Helena the night the Tubbs fire started.</p>
   </header>
   <figure>
@@ -138,8 +140,8 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
   </div>
   <h3 id="blender" style="margin-top:30px">Same run, two more cameras</h3>
   <p class="lede">Straight down, the model's wave clouds line up in rows across the wind south of Lookout, each with its
-    shadow to the east, as the satellite sees them. From Elder Mountain at true scale, looking southeast over the
-    Chattanooga Valley, they are what you would see from the ground.</p>
+    shadow to the east, as the satellite sees them. From Elder Mountain at true scale, looking south-southeast up the
+    Chattanooga Valley, they are thin bands low over the horizon beyond Lookout.</p>
   <div class="two">
     <figure>
       <video src="media/blender-top.mp4" poster="media/blender-top.jpg" muted loop playsinline controls preload="metadata"></video>
@@ -147,7 +149,9 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     </figure>
     <figure>
       <video src="media/blender-elder.mp4" poster="media/blender-elder.jpg" muted loop playsinline controls preload="metadata"></video>
-      <figcaption><b>From Elder Mountain, true scale,</b> 65 degree lens, looking southeast.</figcaption>
+      <figcaption><b>From Elder Mountain, true scale,</b> 65 degree lens, looking south-southeast up the Chattanooga
+        Valley, a model minute a frame. The wave clouds sit low over the horizon beyond Lookout; this close, the 150 m
+        terrain and the 10 m satellite picture go soft.</figcaption>
     </figure>
   </div>
 </section>
@@ -178,7 +182,32 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     <figcaption><b>Morning against afternoon.</b> Band direction from a Fourier transform of the 30 by 24 km box; motion from
       matching consecutive pictures.</figcaption>
   </figure>
-DEC15_MODEL
+  <h3 style="margin-top:30px">The model, started from the 10 am HRRR sounding</h3>
+  <p class="lede">CM1 run as for October, with the 10 am EST HRRR column upwind on the plateau northwest of town, as it came (Froude number
+    about 1, a strong inversion at 1.2 to 2 km, southwest jet aloft), nothing tuned. Measured the same way as the
+    satellite, its vertical motion over the same box makes a <b>stationary wave train with crests NNE to SSW</b>
+    (7 to 17 degrees), 5 to 6 km apart for the first hour and a half, then a shorter 3 km mode. That matches the
+    morning bands in direction, spacing and standing still. The waves are weak, though (0.2 m/s rms, against 0.6 m/s
+    on 16 October), so the model makes cloud on under 1 percent of the box, mostly caps on Walden Ridge and Lookout,
+    where the satellite saw wave cloud across the county: HRRR's moist layer was probably too dry, as in October.</p>
+  <figure>
+    <video src="media/dec15-section.mp4" poster="media/dec15-section.jpg" muted loop playsinline controls preload="metadata"></video>
+    <figcaption><b>Slice along the wind,</b> northwest to southeast across Walden Ridge and Chattanooga, 10 am to 1 pm EST.
+      The air layers (black lines) ripple every few kilometres downwind of the ridge, but only the crest over the ridge
+      reaches saturation (white).</figcaption>
+  </figure>
+  <div class="two" style="margin-top:18px">
+    <figure>
+      <video src="media/dec15-hero.mp4" poster="media/dec15-hero.jpg" muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>From the southeast looking northwest,</b> 10:10 am to 1 pm EST, heights 1.5 times: a few small wave
+        and cap clouds, far fewer than the satellite saw.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/dec15-top.mp4" poster="media/dec15-top.jpg" muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>Straight down,</b> same area as the October top view; the long shadows point north under the low
+        December sun.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <div class="band">
@@ -267,7 +296,10 @@ DEC15_MODEL
       <tbody>
         <tr><td>Chattanooga lee waves</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>3 h</td><td>about 2 h 10 min</td></tr>
         <tr><td>Diablo windstorm</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>2 h</td><td>about 1 h 30 min</td></tr>
-        <tr><td>3D video, 640 frames at 1080p</td><td>GPU, headless browser</td><td>&nbsp;</td><td>about 2 min</td></tr>
+        <tr><td>Chattanooga, 15 December</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>3 h</td><td>about 2 h 15 min</td></tr>
+        <tr><td>Browser 3D video, 640 frames at 1080p</td><td>GPU, headless browser</td><td>&nbsp;</td><td>about 2 min</td></tr>
+        <tr><td>Blender path-traced video, 640 frames at 1080p</td><td>RTX 4070, OptiX, 32 samples</td><td>&nbsp;</td><td>about 1 h 50 min (6 to 11 s a frame)</td></tr>
+        <tr><td>Blender, straight down, 320 frames</td><td>1250 x 1000, 24 samples</td><td>&nbsp;</td><td>about 25 min</td></tr>
         <tr><td>Same box at 500 m (estimate)</td><td>1.9 M points, same layers</td><td>3 h</td><td>about 30 min</td></tr>
       </tbody>
     </table>
@@ -282,8 +314,10 @@ DEC15_MODEL
       AWS Terrain Tiles, no rain-forming ice, no sun heating the ground.</div>
     <div><b>Air coming in</b>One HRRR analysis column upwind of the range, the same at every inflow boundary, held steady
       in time. That isolates what the mountains do, but not the day's changes.</div>
-    <div><b>Rendering</b>Clouds and wind glow are ray-marched through the model volume in the browser (three.js); the
-      videos are the same renderer driven on npibp's GPU.</div>
+    <div><b>Rendering</b>The interactive views ray-march the model volume in the browser (three.js). The Blender videos
+      path-trace the model's cloud water as a volume (Cycles, OptiX on the RTX 4070) over the 150 m terrain draped with a
+      cloud-free Sentinel-2 picture from 25 October 2026, with a 1 km terrain out to 220 km for the horizon, a physical
+      sky and the sun where it really was each minute.</div>
     <div><b>Status</b>Experimental and hand-run on npibp only; nothing runs on a schedule and the SAMS workers are untouched.</div>
   </div>
 </section>

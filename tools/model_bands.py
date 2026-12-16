@@ -1,6 +1,6 @@
 """Band orientation, spacing and drift of CM1 cloud, in the same box and the same way as goes_bands.py.
 
-    python model_bands.py RUNDIR TERRAIN.npz [--every N] [--lat0 35.03 --lon0 -85.2]
+    python model_bands.py RUNDIR TERRAIN.npz [--every N] [--lat0 35.03 --lon0 -85.2] [--w KM]
 
 Cloud field: column-summed qc (g/kg x levels), a proxy for what the satellite sees.  Box: 30 x 24 km
 centred on (lat0, lon0), Lookout to Collegedale by default.  Motion: phase correlation between outputs
@@ -18,6 +18,7 @@ def arg(name, default, cast=float):
 
 run, terr = sys.argv[1], sys.argv[2]
 every = arg("--every", 10, int)
+WKM = arg("--w", None)        # analyse w (m/s) at this height (km) instead of cloud
 lat0, lon0 = arg("--lat0", 35.03), arg("--lon0", -85.2)
 t = np.load(terr)
 # model x, y are km from the terrain file's own origin (lat 35.03, lon -85.375) plus its centre offset
@@ -36,15 +37,21 @@ for f in files:
     xh = np.asarray(d["xh"][:]); yh = np.asarray(d["yh"][:])          # CM1 x, y start at 0: centre them
     xh = xh - (xh[0] + xh[-1]) / 2 + float(t["cx"]); yh = yh - (yh[0] + yh[-1]) / 2 + float(t["cy"])
     minute = float(d["time"][0]) / 60
-    cwp = np.asarray(d["qc"][0]).sum(0) * 1000          # g/kg summed over levels
+    if WKM is None:
+        cwp = np.asarray(d["qc"][0]).sum(0) * 1000          # g/kg summed over levels
+    else:                                                   # vertical motion on the level nearest WKM
+        k = int(np.argmin(abs(np.asarray(d["zh"][:]) - WKM)))
+        cwp = np.asarray(d["winterp"][0, k])
     d.close()
     fi = (X - xh[0]) / (xh[1] - xh[0]); fj = (Y - yh[0]) / (yh[1] - yh[0])
     g = map_coordinates(gaussian_filter(cwp, 1), [fj, fi], order=1)
-    cover = (g > 0.05).mean()
+    cover = (g > 0.05).mean() if WKM is None else 1.0
+    if WKM is not None:
+        s0 = f"  w rms {g.std():.2f} max {g.max():.1f} m/s"
     a = g - gaussian_filter(g, 6)
     F = np.abs(np.fft.fftshift(np.fft.fft2(a * win))) ** 2
     F[(K < 1 / 15) | (K > 1 / 2)] = 0
-    s = f"min {minute:5.0f}  cloudy {cover*100:4.1f}%"
+    s = f"min {minute:5.0f}  cloudy {cover*100:4.1f}%" if WKM is None else f"min {minute:5.0f}" + s0
     if F.max() > 0 and cover > 0.005:
         j, i = np.unravel_index(np.argmax(F), F.shape)
         lam = 1 / K[j, i]; crest = (np.degrees(np.arctan2(KX[j, i], KY[j, i])) + 90) % 180

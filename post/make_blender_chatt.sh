@@ -9,6 +9,7 @@ B="--meta renders/blender/chatt-tuned --case $C/case.json --dem $C/data/dem150.n
 T="Lee waves over Chattanooga, 16 Oct 2026"
 shot() {  # name fps label-args... -- scene-args...
   local n=$1 fps=$2; shift 2
+  if [ -f renders/media/$n.mp4 ] && [ -z "${FORCE:-}" ]; then echo "skip $n (done; FORCE=1 to redo)"; return; fi
   local largs=(); while [ "$1" != "--" ]; do largs+=("$1"); shift; done; shift
   ~/.local/bin/blender -b --factory-startup --python post/blender_scene.py -- $B --out renders/blender/$n "$@" 2>&1 \
     | grep --line-buffered -E "Saved:.*png|Error|Traceback" | awk 'NR % 50 == 1'
@@ -23,5 +24,5 @@ shot blender-top 24 --skip "Dunlap" -- --cam 3,-5.01,140 --tgt 3,-5,0 --fov 40 -
   --samples 24 --start 20 --end 180 --fpm 2
 shot blender-hero 24 -- --cam 22,-22,3.0 --tgt 2,2,0.2 --fov 40 --exag 1.5 --res 1920x1080 --samples 32 \
   --start 20 --end 180 --fpm 4 --orbit 20
-shot blender-elder 24 -- --cam 0.9,4.7,0.72 --tgt 10,-15,1.2 --fov 65 --exag 1.0 --res 1920x1080 --samples 32 \
-  --start 20 --end 180 --fpm 3
+shot blender-elder 12 -- --cam 0.9,4.7,0.72 --tgt 10,-15,1.2 --fov 65 --exag 1.0 --res 1920x1080 --samples 32 \
+  --start 20 --end 180 --fpm 1

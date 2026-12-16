@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 
-WEB_MAX = 6 * 2**20  # videos bigger than this are re-encoded at 1280 px for the phone page
+WEB_MAX = 4 * 2**20  # videos bigger than this are re-encoded at 1280 px (the artifact limit is 64 MiB)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "renders", "site")
