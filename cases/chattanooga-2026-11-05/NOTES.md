@@ -34,17 +34,28 @@ latent heat.  No radiation code, so cloud shading is only the prescribed timelin
 |---|---|---|---|
 | `elder-1105` (A) | 97 % below 900 m | 0.25 | fog never lifts: base at the ground through 09:10, 82 % cover by 09:30; camera inside cloud |
 | `elder-1105-b07` (B) | 97 % below 900 m | 0.7 | fog thins 08:10-08:20, new cloud on the lower east face 08:25, base lifts 08:40 -> ~100 m 09:00 -> ~290 m 09:30, tops 580 -> 830 m MSL, spreads east over Browns Ferry Rd 09:00-09:20; w <= 2 m/s |
-| `elder-1105-c92` (C) | 92 % below 700 m MSL | 0.7 | see below |
+| `elder-1105-c92` (C) | 92 % below 700 m MSL | 0.7 | no fog; bases 120-180 m but cloud on < 4 % of the box, thin |
+| `elder-1105-d95` (D) | 95 % below 800 m MSL | 0.7 | **best**: brief fog 07:40-07:50; cloud on the lower east face from 08:30, base 30-80 m then ~100 m at 09:05 and ~200 m at 09:20, tops 550 -> 790 m MSL, spreads east after 09:10; w <= 2 m/s |
 
 `tools/plume_stats.py RUN -0.2,1.5,-0.5,4.5 --every 5 --start-local 07:30` gives the per-5-minute table.
 
-Run B puts the cloud where the camera saw it, along the foot of the east face from about Williams Island to
-Elder Mountain Rd, and moves it east later.  It runs ~20-30 min late and is weak: qc mostly < 0.1 g/kg and
+Runs B and D put the cloud where the camera saw it, along the foot of the east face from about Williams Island to
+Elder Mountain Rd, and move it east later.  B runs ~20-30 min late; D starts on time (08:30) but lifts off ~15-25 min late.  Both are weak: qc mostly < 0.1 g/kg and
 updrafts < 2 m/s, because a 100 m grid cannot resolve plumes a few hundred metres across.  Seen from the
-camera position it renders as a milky veil, not towers.
+camera position the cloud renders as a milky veil, not towers.
 
 ## Rendering notes
 
 - Camera view: `--cam 0.255,2.558,0.60 --tgt 2.974,1.290,0.52 --fov 90 --spec 0`.  `--spec 0` matters:
   looking into a 15 deg sun, the default specular turns flat ground white at grazing angles.
 - Close views need `--density` ~200-400, not the 1200 used for far views.
+
+Renders: `post/make_elder1105.sh RUN` (SE oblique and north-up top view, 08:10-09:30) ->
+`renders/media/RUN-se.mp4`, `RUN-top.mp4`.
+
+## Next, if wanted
+
+- 50 m grid over a smaller box around the east face to get stronger, narrower plumes (cost ~8x per km^2 of
+  domain; ~2-3 h for 2 h simulated on a ~8 x 9 km box).
+- Drying after 09:00 (KCHA dew point falls): a time-varying base state or a large-scale moisture sink, so the
+  cloud burns off as observed rather than growing.
