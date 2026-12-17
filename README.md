@@ -26,6 +26,8 @@ post/blender_scene.py    Blender scene + Cycles/OptiX render: terrain + Sentinel
 post/blender_labels.py   place labels and caption on the Blender frames (PIL)
 post/make_blender_chatt.sh, post/make_dec15.sh   the shot lists used for the 2026-12-16 renders
 tools/fetch_s2.py        Sentinel-2 L2A visual mosaic for a DEM box (Earth Search STAC; lw-geo image)
+tools/make_sflux.py     surface heat/moisture flux maps from the sun on the terrain (CM1 set_flx=1 patch)
+tools/plume_stats.py    cloud cover, base, top, w per minute in a box (slope-convection runs)
 tools/goes_bands.py, tools/model_bands.py   band direction, spacing and drift on GOES and on CM1 cloud
 tools/                   fetch_hrrr.py (BOX env), fetch_dem.py (LAT0/LON0/HALF_X/HALF_Y env), fetch_goes.py,
                          make_terrain.py, make_sounding.py, cm1_namelist.py
@@ -44,6 +46,7 @@ rasterio: `podman build -t lw-geo tools/geo`.
 |---|---|---|---|
 | `chattanooga-2026-10-16` | trapped lee waves, rotors | linear (SAMS) + CM1 250 m | wave clouds east of Lookout and Elder Mountains, 4-7 pm EDT; owner has video |
 | `chattanooga-2026-12-15` | lee waves (am), cloud streets (pm) | CM1 250 m | owner asked about SE-NW bands over east Hamilton County; `NOTES.md` |
+| `chattanooga-2026-11-05` | sun-driven slope convection in fog | CM1 100 m + surface flux maps | cloud plumes off the foot of Elder's east face, 08:30-09:00 EST; owner's camera; `NOTES.md` |
 | `diablo-tubbs-2017-10-09` | downslope windstorm (Diablo) | CM1 250 m | Mayacamas / Mount St. Helena into Calistoga and Santa Rosa, night the Tubbs fire started |
 
 Each CM1 case uses one upstream HRRR analysis column as a horizontally uniform base state over real terrain.

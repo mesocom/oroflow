@@ -1,0 +1,96 @@
+{
+ "title": "Morning cloud plumes, east face of Elder Mountain, 5 Nov 2026",
+ "base_m": 185,
+ "start": "2026-11-05T12:30:00",
+ "tz": "America/New_York",
+ "ztop_km": 2.0,
+ "style": "wave",
+ "section": {
+  "from": [
+   -4.0,
+   2.22
+  ],
+  "to": [
+   5.0,
+   2.22
+  ],
+  "xlabel": "distance west to east across Elder Mountain's east face at 35.065 N (km)"
+ },
+ "labels": [
+  {
+   "name": "Elder Mtn",
+   "at_km": 4.09
+  },
+  {
+   "name": "Browns Ferry Rd",
+   "at_km": 5.73
+  },
+  {
+   "name": "river",
+   "at_km": 6.28
+  },
+  {
+   "name": "Moccasin Bend",
+   "at_km": 8.1
+  }
+ ],
+ "notes": "Owner's camera (Elder Mountain East) saw cloud plumes forming ~100 m above the ground at the foot of the east face, rising 500-800 m, lifting off and drifting east, vigorous from ~08:30 EST; fog/stratus before. Owner first said Nov 6; the time-lapse on npibp is stamped Nov 5.",
+ "view3d": {
+  "places": [
+   {
+    "name": "Elder Mtn",
+    "lat": 35.068,
+    "lon": -85.369,
+    "kind": "peak"
+   },
+   {
+    "name": "Williams Island",
+    "lat": 35.083,
+    "lon": -85.346,
+    "kind": "place"
+   },
+   {
+    "name": "Browns Ferry Rd",
+    "lat": 35.051,
+    "lon": -85.351,
+    "kind": "place"
+   },
+   {
+    "name": "Elder Mtn Rd",
+    "lat": 35.045,
+    "lon": -85.365,
+    "kind": "place"
+   },
+   {
+    "name": "Lookout Mtn",
+    "lat": 35.009,
+    "lon": -85.343,
+    "kind": "peak"
+   },
+   {
+    "name": "Moccasin Bend",
+    "lat": 35.058,
+    "lon": -85.322,
+    "kind": "place"
+   },
+   {
+    "name": "Chattanooga",
+    "lat": 35.046,
+    "lon": -85.309,
+    "kind": "town"
+   },
+   {
+    "name": "Lookout Valley",
+    "lat": 35.02,
+    "lon": -85.366,
+    "kind": "place"
+   },
+   {
+    "name": "Raccoon Mtn",
+    "lat": 35.03,
+    "lon": -85.45,
+    "kind": "peak"
+   }
+  ]
+ }
+}

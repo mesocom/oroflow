@@ -1,6 +1,11 @@
 """Upstream sounding for CM1 (input_sounding, isnd=7) from a cropped HRRR hour (fetch_hrrr.py npz).
 
 usage: make_sounding.py HRRR.npz LAT LON RADIUS_KM BASE_M OUT [--wind-scale S] [--rh-add PCT]
+                       [--th-obs Z:TH,Z:TH] [--rh-low PCT:ZTOP]
+
+--th-obs   potential temperature (K) observed at heights Z (m MSL), e.g. a valley and a ridge station:
+           below the highest Z, theta follows the line through them, blending into HRRR over 400 m above.
+--rh-low   relative humidity PCT below ZTOP (m MSL), blending into HRRR over 400 m above.
 
 The profile is the mean of HRRR columns within RADIUS_KM of (LAT, LON), on heights above BASE_M
 (the model's z = 0, metres MSL).  Prints a short summary (wind, N, Froude number for a 500 m ridge).
@@ -56,6 +61,18 @@ def main():
     V = np.interp(zm, z, prof["v"]) * ws
     # Linear ramp of wind toward the ground below the lowest HRRR level (no extrapolated jets).
     th = T * (1e5 / P) ** (RD / CP)
+    if "--th-obs" in sys.argv:          # match low-level theta to stations
+        pts = sorted(tuple(float(v) for v in q.split(":")) for q in sys.argv[sys.argv.index("--th-obs") + 1].split(","))
+        zo, to = np.array([q[0] for q in pts]), np.array([q[1] for q in pts])
+        g = (to[-1] - to[0]) / (zo[-1] - zo[0]) if len(zo) > 1 else 0.0
+        line = to[0] + g * (zm - zo[0])
+        wgt = np.clip((zm - zo[-1]) / 400.0, 0, 1)
+        th = (1 - wgt) * line + wgt * th
+        T = th * (P / 1e5) ** (RD / CP)
+    if "--rh-low" in sys.argv:
+        pct, ztop = (float(v) for v in sys.argv[sys.argv.index("--rh-low") + 1].split(":"))
+        wgt = np.clip((zm - ztop) / 400.0, 0, 1)
+        R = (1 - wgt) * pct / 100.0 + wgt * R
     # Above the HRRR top (100 hPa) continue with a stratospheric 0.02 K/m and dry air.
     top = zm > z[-1]
     if top.any():

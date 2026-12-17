@@ -1,0 +1,131 @@
+--- sfcphys.F.orig	2026-12-16 23:38:49.271881126 -0500
++++ sfcphys.F	2026-12-16 23:39:17.526058626 -0500
+@@ -300,6 +300,7 @@
+       real :: pisfc,qvsat,tem,shf
+       double precision, dimension(nj) :: bud1
+       real :: thmag,qvmag,trat1,trat2
++      logical :: have_maps
+ 
+ !-----------------------------------------------------------------------
+ !
+@@ -313,7 +314,10 @@
+   IF( set_flx.eq.1 )THEN
+ 
+     ! specified heat fluxes:
++    ! oroflow: time-varying 2D maps from sflux.dat when present
++    call sflux_maps(rtime,thflux,qvflux,have_maps)
+ 
++    IF( .not. have_maps )THEN
+     !$omp parallel do default(shared)   &
+     !$omp private(i,j)
+     DO j=1,nj
+@@ -321,8 +325,9 @@
+       thflux(i,j) = cnst_shflx
+     enddo
+     ENDDO
++    ENDIF
+ 
+-    IF( imoist.eq.1 )THEN
++    IF( imoist.eq.1 .and. .not. have_maps )THEN
+ 
+       !$omp parallel do default(shared)   &
+       !$omp private(i,j)
+@@ -1320,4 +1325,98 @@
+ !ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ !ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ 
++
++!-----------------------------------------------------------------------
++!  oroflow addition: prescribed surface fluxes that vary in space and time.
++!  sflux.dat: direct access, record length 4*nx*ny bytes.  Record 1 holds
++!  (nt, t0, dt) in its first three values; records 2n and 2n+1 hold the
++!  theta flux (K m/s) and water vapour flux (kg/kg m/s) maps for time
++!  t0 + (n-1)*dt (s).  Linear in time, held constant outside [t0, t_end].
++!-----------------------------------------------------------------------
++      subroutine sflux_maps(rtime,thflux,qvflux,have)
++      use input
++#ifdef MPI
++      use mpi
++#endif
++      implicit none
++      real, intent(in) :: rtime
++      real, intent(inout), dimension(ib:ie,jb:je) :: thflux,qvflux
++      logical, intent(out) :: have
++      logical, save :: done = .false., got = .false.
++      integer, save :: nt = 0
++      real, save :: t0 = 0.0, dtm = 1.0
++      real, allocatable, save :: mth(:,:,:), mqv(:,:,:)
++      real, allocatable :: buf(:,:)
++      real :: hdr(3), w, tt
++      integer :: n, i, j, k1, k2, ierr2
++      logical :: ex
++
++      IF( .not. done )THEN
++        done = .true.
++        ex = .false.
++        if( myid.eq.0 ) inquire(file='sflux.dat',exist=ex)
++#ifdef MPI
++        call MPI_BCAST(ex,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr2)
++#endif
++        got = ex
++        IF( got )THEN
++          allocate( buf(nx,ny) )
++          if( myid.eq.0 )then
++            open(unit=74,file='sflux.dat',status='old',form='unformatted',   &
++                 access='direct',recl=4*nx*ny)
++            read(74,rec=1) buf
++            hdr(1) = buf(1,1)
++            hdr(2) = buf(2,1)
++            hdr(3) = buf(3,1)
++          endif
++#ifdef MPI
++          call MPI_BCAST(hdr,3,MPI_REAL,0,MPI_COMM_WORLD,ierr2)
++#endif
++          nt = nint(hdr(1))
++          t0 = hdr(2)
++          dtm = max( hdr(3) , 1.0 )
++          allocate( mth(ni,nj,nt) , mqv(ni,nj,nt) )
++          do n=1,nt
++            if( myid.eq.0 ) read(74,rec=2*n) buf
++#ifdef MPI
++            call MPI_BCAST(buf,nx*ny,MPI_REAL,0,MPI_COMM_WORLD,ierr2)
++#endif
++            do j=1,nj
++            do i=1,ni
++              mth(i,j,n) = buf(i+myi1-1,j+myj1-1)
++            enddo
++            enddo
++            if( myid.eq.0 ) read(74,rec=2*n+1) buf
++#ifdef MPI
++            call MPI_BCAST(buf,nx*ny,MPI_REAL,0,MPI_COMM_WORLD,ierr2)
++#endif
++            do j=1,nj
++            do i=1,ni
++              mqv(i,j,n) = buf(i+myi1-1,j+myj1-1)
++            enddo
++            enddo
++          enddo
++          if( myid.eq.0 ) close(unit=74)
++          deallocate( buf )
++          if( myid.eq.0 ) print *,' sflux.dat: ',nt,' flux maps from t =',t0,' every',dtm,' s'
++        ENDIF
++      ENDIF
++
++      have = got
++      IF( .not. got ) return
++
++      tt = (rtime-t0)/dtm + 1.0
++      tt = min( max( tt , 1.0 ) , float(nt) )
++      k1 = min( int(tt) , max(nt-1,1) )
++      k2 = min( k1+1 , nt )
++      w = tt - float(k1)
++      do j=1,nj
++      do i=1,ni
++        thflux(i,j) = (1.0-w)*mth(i,j,k1) + w*mth(i,j,k2)
++        qvflux(i,j) = (1.0-w)*mqv(i,j,k1) + w*mqv(i,j,k2)
++      enddo
++      enddo
++
++      end subroutine sflux_maps
++
+   END MODULE sfcphys_module

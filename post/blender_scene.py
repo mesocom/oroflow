@@ -84,6 +84,8 @@ sc.render.use_persistent_data = True
 dem = np.load(opt("--dem"))
 z = dem["z"].astype(np.float64) / 1000.0
 xs, ys = dem["x"] / 1000.0, dem["y"] / 1000.0
+if "lat0" in dem.files:      # same for the detailed DEM
+    xs = xs + (float(dem["lon0"]) - lon0) * KX; ys = ys + (float(dem["lat0"]) - lat0) * 111.2
 la, lo = dem["lat"], dem["lon"]
 S_, N_, W_, E_ = (float(v) for v in opt("--texbox").split(","))
 ny, nx = z.shape
@@ -119,7 +121,7 @@ hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Saturation"].default_
 nt.links.new(mul.outputs["Result"], hsv.inputs["Color"])
 nt.links.new(hsv.outputs["Color"], bsdf.inputs["Base Color"])
 bsdf.inputs["Roughness"].default_value = 0.92
-bsdf.inputs["Specular IOR Level"].default_value = 0.2
+bsdf.inputs["Specular IOR Level"].default_value = opt("--spec", 0.2, float)   # 0 for views into a low sun (grazing glare)
 me.materials.append(mt)
 # far field: a coarse DEM (--far, ~1 km) out to the horizon, sunk under the detailed DEM; else a plane
 FAR = opt("--far")
@@ -127,9 +129,13 @@ if FAR:
     fd = np.load(FAR)
     fz = np.maximum(fd["z"].astype(np.float64) / 1000.0, 0.1)
     fxs, fys = fd["x"] / 1000.0, fd["y"] / 1000.0
+    if "lat0" in fd.files:   # the far DEM may have its own origin: shift it onto this case's
+        fxs = fxs + (float(fd["lon0"]) - lon0) * KX; fys = fys + (float(fd["lat0"]) - lat0) * 111.2
     FX, FY = np.meshgrid(fxs, fys)
     inside = (FX > xs[0] + 1) & (FX < xs[-1] - 1) & (FY > ys[0] + 1) & (FY < ys[-1] - 1)
-    fz = np.where(inside, fz - 0.25, fz - 0.02)
+    # inside the detailed DEM drop the far field below its lowest point: 1 km cells over a steep brow
+    # interpolate well above the valley floor beside it and would show through
+    fz = np.where(inside, float(z.min()) - 0.05, fz - 0.02)
     fny, fnx = fz.shape
     fv = np.stack([FX, FY, fz * EX], -1).reshape(-1, 3)
     fi, fj = np.meshgrid(np.arange(fnx - 1), np.arange(fny - 1))

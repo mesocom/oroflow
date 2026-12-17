@@ -46,3 +46,15 @@ Use a systemd user unit, not a shell background job: runs last hours.
 | Chattanooga lee waves, 250 m | 7.4 M | ~43 s | ~2.2 h |
 | Diablo windstorm, 250 m (2 h simulated) | 7.4 M | ~45 s | ~1.5 h for 2 h |
 | Chattanooga 2026-12-15 morning, 250 m | 7.4 M | ~45 s (with Blender on the GPU) | ~2.3 h |
+| Elder Mountain 2026-11-05, 100 m, 160x140x72 (`cm1/elder.sh`) | 1.6 M | ~12-22 s | ~35 min for 2 h |
+
+## Patch: prescribed surface flux maps (2026-12-16)
+
+`patches/sfcphys-sflux-maps.diff` (against `src/sfcphys.F`; the original is kept as `sfcphys.F.orig`) adds
+`sflux_maps` to `sfcflux`: with `set_flx=1`, if `sflux.dat` is in the run directory, the surface heat flux
+(theta, K m/s) and moisture flux (qv, kg/kg m/s) come from maps read there and interpolated linearly in time;
+without the file CM1 falls back to `cnst_shflx` / `cnst_lhflx`.  Format: direct access, record length
+4*nx*ny bytes; record 1 = (nt, t0, dt in s) in its first three values; record 2n = theta flux map n,
+2n+1 = qv flux map n.  Rank 0 reads and broadcasts.  `tools/make_sflux.py` writes it from the real sun
+(slope incidence, terrain shadows), a cloud-transmission timeline and a Bowen ratio.  Apply with
+`patch -p0 < cm1/patches/sfcphys-sflux-maps.diff` in `src/cm1r21.1/src` and rebuild.
