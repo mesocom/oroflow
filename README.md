@@ -1,13 +1,51 @@
-# oroflow: orographic flow forecasting and visualization (experimental)
+# oroflow
 
-Goal: a public site that forecasts and shows terrain-driven flows in 3D: lee waves and rotors, downslope
-windstorms (Diablo, Santa Ana, chinook/foehn), katabatic and drainage flows, gap winds.  Pick mountain ranges
-of interest, add a "floating sector" that can be dropped on an event, and show the flow as a teaching and
-operational tool.  It grew out of the SAMS Chattanooga mountain-wave products (`sams/research/lee-waves`) and
-may absorb part of SAMS later.
+**3D simulation and visualization of terrain-driven winds: lee waves and rotors, downslope windstorms,
+gap winds and slope flows, from real forecast data over real terrain.**
 
-**Status: experiment, owner-driven.**  Everything runs by hand on npibp (i7-13700KF, RTX 4070).  No timers, no
-batch jobs, nothing on the SAMS workers (chris, fong, preston, toby) until the owner says otherwise.
+![Simulated lee-wave clouds over Chattanooga, 16 Oct 2026](docs/img/chattanooga-lee-waves.jpg)
+*Lee-wave clouds off the Cumberland Plateau, Lookout and Elder Mountains on 16 Oct 2026: a CM1 large-eddy
+simulation at 250 m, started from an HRRR sounding, rendered in Blender Cycles over a Sentinel-2 image.*
+
+Mountain waves, rotors and downslope windstorms cause aviation turbulence, sudden ridge-top and lee-side
+gusts, and the wind events behind fires like Tubbs (2017) and Marshall (2021).  Operational models run too
+coarse to resolve them, and public products show them as 2D maps at best.  oroflow takes a real event, sets up a
+high-resolution simulation over the actual terrain, and turns the output into 3D scenes, cross-sections and
+video that show what the air is doing: as a teaching tool now, and as a forecast tool later.
+
+![Diablo wind over the Mayacamas Mountains, night of the Tubbs fire](docs/img/diablo-tubbs-2017.jpg)
+*Diablo wind over the Mayacamas Mountains on the night the Tubbs fire started (8-9 Oct 2017): CM1 at 250 m,
+particle trails and the highest wind-speed volume (red), in the three.js viewer.*
+
+## How it works
+
+1. **Case setup.** Pick a box and time.  The tools fetch HRRR model data and a DEM, build CM1 terrain, and
+   take an upstream HRRR column as the sounding (`tools/`).
+2. **Screening.** A fast linear 3D lee-wave model (`linear/`) predicts wave spacing and cloud bands in seconds
+   and is checked against GOES-19 visible imagery (below).
+3. **Simulation.** NCAR's CM1 cloud model runs at 100-250 m over the real terrain in a container (`cm1/`).
+4. **Post-processing.** Cross-section animations, 3D viewer exports (cloud, wind-speed volumes, vertical
+   motion layers, particle trails), GPU-captured video, and Blender/OptiX path-traced scenes with real sun
+   position and satellite ground imagery (`post/`, `viewer/`).
+5. **Verification.** Wave spacing and band orientation measured on the model and on GOES imagery
+   (`tools/goes_bands.py`, `tools/model_bands.py`), and comparison with surface stations and camera time-lapses.
+
+![Linear model vs GOES-19, 16 Oct 2026](docs/img/linear-model-vs-goes.jpg)
+*Day-ahead linear-model forecast for 16 Oct 2026, 5 pm EDT: GOES-19 visible image (top left), model cloud water
+path (top right) and vertical motion at 1000 and 1700 m (bottom).  The wave bands in the lee of the Cumberland
+Plateau and Lookout/Elder Mountains match the satellite in spacing and orientation.*
+
+**Stack:** Python (numpy, scipy, xarray/netCDF4, cfgrib, matplotlib, rasterio), CM1 (Fortran, MPI) in podman,
+three.js, headless Chrome on Vulkan, Blender 5 (Cycles, OptiX), ffmpeg.
+
+## Status
+
+Experimental and under active development.  Everything runs by hand on one workstation (i7-13700KF,
+RTX 4070); nothing is scheduled yet.  Four cases so far (table below); the roadmap is at the end.  It grew out of
+the mountain-wave products in SAMS, the FST Dynamics forecast viewer.
+
+Copyright (c) 2026 Nick Perlaky / FST Dynamics, LLC.  All rights reserved; see `LICENSE`.  CM1 is not
+included: `cm1/README.md` explains how to build it from NCAR's release.
 
 ## Layout
 

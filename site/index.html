@@ -70,10 +70,10 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">Experiment, rendered on npibp</div>
+    <div class="kicker">Experiment, rendered on one workstation</div>
     <h1>Mountain flows in 3D</h1>
     <p>A full 3D cloud model (CM1, 250 m grid, real terrain) started from HRRR soundings, rendered with Blender's
-      path tracer on npibp's GPU over real terrain and an autumn Sentinel-2 photo: <b>lee waves and rotors</b> off Lookout
+      path tracer on a desktop GPU over real terrain and an autumn Sentinel-2 photo: <b>lee waves and rotors</b> off Lookout
       and Elder Mountains on 16 October 2026, <b>the waves of 15 December</b>, and the <b>Diablo windstorm</b> over
       Mount St. Helena the night the Tubbs fire started.</p>
   </header>
@@ -292,7 +292,7 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
     </div>
     <div class="scroll" style="margin-top:20px">
     <table class="cost">
-      <thead><tr><th>Run on npibp (16 cores)</th><th>Grid</th><th>Simulated</th><th>Wall time</th></tr></thead>
+      <thead><tr><th>Run on one workstation (16 cores)</th><th>Grid</th><th>Simulated</th><th>Wall time</th></tr></thead>
       <tbody>
         <tr><td>Chattanooga lee waves</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>3 h</td><td>about 2 h 10 min</td></tr>
         <tr><td>Diablo windstorm</td><td>100 x 80 km, 250 m, 7.4 M points</td><td>2 h</td><td>about 1 h 30 min</td></tr>
@@ -318,7 +318,7 @@ footer{padding:28px 0 44px;color:var(--dim);font-size:14px}
       path-trace the model's cloud water as a volume (Cycles, OptiX on the RTX 4070) over the 150 m terrain draped with a
       cloud-free Sentinel-2 picture from 25 October 2026, with a 1 km terrain out to 220 km for the horizon, a physical
       sky and the sun where it really was each minute.</div>
-    <div><b>Status</b>Experimental and hand-run on npibp only; nothing runs on a schedule and the SAMS workers are untouched.</div>
+    <div><b>Status</b>Experimental and hand-run on one workstation; nothing runs on a schedule yet.</div>
   </div>
 </section>
 

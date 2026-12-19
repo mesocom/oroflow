@@ -1,0 +1,10 @@
+Copyright (c) 2026 Nick Perlaky / FST Dynamics, LLC. All rights reserved.
+
+This repository is published for viewing and review only. No permission is
+granted to copy, modify, distribute, sublicense or use this software or its
+outputs, in whole or in part, without prior written permission from the
+copyright holder.
+
+Third-party components keep their own licenses:
+- three.js (viewer/vendor/) is under the MIT License, copyright the three.js authors.
+- CM1 is not included; it is obtained from NCAR under its own terms (see cm1/README.md).
